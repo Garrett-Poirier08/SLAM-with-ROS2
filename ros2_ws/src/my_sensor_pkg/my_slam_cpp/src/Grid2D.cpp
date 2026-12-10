@@ -13,6 +13,8 @@ class Grid2D{
     int collomns;
     int rows;
     std::vector<std::vector<int>> grid;
+    const double Occupied_threshhold = .70;
+    const double Free_threshhold = .2;
 
     public:
     Grid2D(int width, int height, float resolution, float x_origin, float y_origin){
@@ -45,7 +47,7 @@ class Grid2D{
         int pointY = static_cast<int>((y - y_pos)/resolution);//row index
 
         manageGrid(pointX,pointY);
-        grid[pointX][pointY] = value;
+        grid[pointX][pointY] += std::log(Occupied_threshhold/(1-Occupied_threshhold));
     }
 
     private:
