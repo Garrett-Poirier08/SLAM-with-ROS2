@@ -14,29 +14,38 @@ endif()
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(sensor_msgs REQUIRED)
-find_package(std_srvs REQUIRED)
 find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 
-# 2. Declare your C++ executable
-add_executable(algorithm_node src/algorithm_template.cpp)
+# 2. Declare C++ executables
+add_executable(mapping_node
+  src/mapping_node.cpp
+  src/Grid2D.cpp
+)
 
-# 3. Link ROS 2 libraries to the executable
-ament_target_dependencies(algorithm_node
+target_include_directories(mapping_node PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}/src
+)
+
+# 3. Link ROS 2 libraries
+ament_target_dependencies(mapping_node
   rclcpp
   sensor_msgs
-  std_srvs
   nav_msgs
   geometry_msgs
   tf2
   tf2_ros
 )
 
-# 4. Install executable so `ros2 run my_slam_cpp algorithm_node` finds it
+# Note: src/lidar_publisher_node.cpp requires the Slamtec SDK headers/sources.
+# Prefer launching the existing sllidar_ros2 package (`ros2 launch sllidar_ros2 sllidar_s2_launch.py`),
+# which already includes angle compensation for the RPLIDAR S2.
+
+# 4. Install executables so `ros2 run my_slam_cpp mapping_node` finds them
 install(TARGETS
-  algorithm_node
+  mapping_node
   DESTINATION lib/${PROJECT_NAME}
 )
 

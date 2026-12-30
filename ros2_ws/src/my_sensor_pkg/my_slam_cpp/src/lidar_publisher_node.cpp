@@ -18,16 +18,12 @@ using namespace sl;
 class S2DirectPublisherNode : public rclcpp::Node {
 public:
     S2DirectPublisherNode() : Node("s2_direct_publisher_node") {
-        // 1. Declare ROS 2 parameters (Jazzy requires explicit types/defaults)
         port_ = this->declare_parameter<std::string>("serial_port", "/dev/ttyUSB0");
         baudrate_ = this->declare_parameter<int>("serial_baudrate", 1000000);
         frame_id_ = this->declare_parameter<std::string>("frame_id", "laser_frame");
         inverted_ = this->declare_parameter<bool>("inverted", false);
 
-        // 2. Create the /scan publisher
         scan_pub_ = this->create_publisher<sensor_msgs::msg::LaserScan>("/scan", rclcpp::SensorDataQoS());
-
-        // 3. Initialize and connect to the RPLIDAR S2
         if (!initLidar()) {
             RCLCPP_ERROR(this->get_logger(), "LiDAR initialization failed. Shutting down.");
             rclcpp::shutdown();
@@ -35,7 +31,7 @@ public:
     }
 
     ~S2DirectPublisherNode() override {
-        // 6. Clean shutdown when node exits (Ctrl+C)
+
         if (drv_) {
             RCLCPP_INFO(this->get_logger(), "Stopping RPLIDAR S2 motor...");
             drv_->stop();
