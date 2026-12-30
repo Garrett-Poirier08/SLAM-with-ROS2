@@ -50,7 +50,7 @@ public:
         while (rclcpp::ok()) {
             size_t count = sizeof(nodes) / sizeof(nodes[0]);
 
-            // Record start timestamp and duration of the 360-degree revolution
+            // Record start timestamp and duration of the 360 degree revolution
             rclcpp::Time start_scan_time = this->now();
             sl_result res = drv_->grabScanDataHq(nodes, count);
             rclcpp::Time end_scan_time = this->now();
@@ -63,7 +63,6 @@ public:
                 RCLCPP_WARN(this->get_logger(), "S2 grabScanDataHq timed out.");
             }
 
-            // Process any ROS callbacks
             rclcpp::spin_some(this->get_node_base_interface());
         }
     }
@@ -113,7 +112,7 @@ private:
         scan_msg->header.stamp = start_time;
         scan_msg->header.frame_id = frame_id_;
 
-        // Angular bounds: [-pi, +pi] in ROS 2 counter-clockwise frame
+        // Angular bound [-pi, +pi] in ROS 2 counter-clockwise frame
         float min_angle_deg = nodes[0].angle_z_q14 * 90.f / 16384.f;
         float max_angle_deg = nodes[node_count - 1].angle_z_q14 * 90.f / 16384.f;
 
@@ -122,7 +121,7 @@ private:
         scan_msg->angle_increment =
             (scan_msg->angle_max - scan_msg->angle_min) / static_cast<double>(node_count - 1);
 
-        // Timing and distance limits (S2 minimum range is 0.05m)
+        // Timing and distance limits S2 minimum range is 0.05m
         scan_msg->scan_time = static_cast<float>(scan_duration);
         scan_msg->time_increment =
             static_cast<float>(scan_duration / static_cast<double>(node_count - 1));
@@ -136,7 +135,7 @@ private:
             float dist_m = (nodes[i].dist_mm_q2 / 4.0f) / 1000.0f;
             float intensity = static_cast<float>(nodes[i].quality >> 2);
 
-            // Reverse index to convert Slamtec's clockwise order to ROS 2 counter-clockwise order
+            //Reverses index to turn Slamtec's clockwise order to ROS 2 counter-clockwise order
             size_t ros_index = inverted_ ? i : (node_count - 1 - i);
 
             if (dist_m == 0.0f) {

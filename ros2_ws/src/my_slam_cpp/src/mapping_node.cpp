@@ -40,14 +40,14 @@ private:
         for (size_t i = 0; i < msg->ranges.size(); ++i) {
             float range = msg->ranges[i];
 
-            // Skip out-of-range (infinity) or invalid readings
+            // Skip invalid readings
             if (std::isinf(range) || std::isnan(range) ||
                 range < msg->range_min || range > msg->range_max) {
                 continue;
             }
 
             float angle_rad = msg->angle_min + static_cast<float>(i) * msg->angle_increment;
-            // Convert polar (range, angle_rad) to local Cartesian (x, y) in laser_frame
+            // polar  to x, y in laser_frame
             float local_x = range * std::cos(angle_rad);
             float local_y = range * std::sin(angle_rad);
 
