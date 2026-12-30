@@ -39,10 +39,6 @@ ament_target_dependencies(mapping_node
   tf2_ros
 )
 
-# Note: src/lidar_publisher_node.cpp requires the Slamtec SDK headers/sources.
-# Prefer launching the existing sllidar_ros2 package (`ros2 launch sllidar_ros2 sllidar_s2_launch.py`),
-# which already includes angle compensation for the RPLIDAR S2.
-
 # 4. Install executables so `ros2 run my_slam_cpp mapping_node` finds them
 install(TARGETS
   mapping_node
